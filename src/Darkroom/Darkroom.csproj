@@ -5,12 +5,13 @@
     <TargetFramework>net8.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <ImplicitUsings>disable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <AssemblyName>Darkroom</AssemblyName>
     <RootNamespace>Darkroom</RootNamespace>
     <ApplicationIcon>darkroom.ico</ApplicationIcon>
-    <Version>2.0.3</Version>
+    <Version>2.0.4</Version>
     <Product>Darkroom</Product>
     <Description>Darkroom photo editor</Description>
 

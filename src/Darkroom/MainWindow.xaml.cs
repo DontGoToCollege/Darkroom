@@ -32,12 +32,15 @@ namespace Darkroom
             "Ctrl+Shift+Home", "Ctrl+Shift+End", "Alt+Backspace"
         };
 
+        private static readonly string AppVersion = typeof(MainWindow).Assembly.GetName().Version!.ToString(3);
+
         // --smoke: the build's self-check. Opens off-screen without taking focus, checks the editor loaded, writes smoke.txt, exits.
         private readonly bool _smoke = Array.Exists(Environment.GetCommandLineArgs(), a => a.Equals("--smoke", StringComparison.OrdinalIgnoreCase));
 
         public MainWindow()
         {
             InitializeComponent();
+            Title = "Darkroom " + AppVersion;
             if (_smoke)
             {
                 ShowActivated = false;
@@ -110,7 +113,7 @@ namespace Darkroom
 
         private async Task RunSmokeAsync(bool navOk)
         {
-            string want = "v" + typeof(MainWindow).Assembly.GetName().Version!.ToString(3);
+            string want = "v" + AppVersion;
             string ver = "", errors = "";
             try
             {
@@ -124,8 +127,8 @@ namespace Darkroom
                 foreach (JsonElement el in doc.RootElement.GetProperty("errors").EnumerateArray()) errors += el.GetString() + "; ";
             }
             catch (Exception ex) { errors += "smoke script failed: " + ex.Message; }
-            WriteSmoke(navOk && ver == want && errors.Length == 0,
-                $"navigation ok: {navOk}\nversion shown: {ver} (want {want})\nerrors: {(errors.Length == 0 ? "none" : errors)}");
+            WriteSmoke(navOk && ver == want && Title.EndsWith("Darkroom " + AppVersion) && errors.Length == 0,
+                $"navigation ok: {navOk}\nwindow title: {Title}\nversion shown: {ver} (want {want})\nerrors: {(errors.Length == 0 ? "none" : errors)}");
         }
 
         private void WriteSmoke(bool pass, string details)
@@ -237,7 +240,7 @@ namespace Darkroom
                     return true;
 
                 case "setTitle":
-                    Title = Str(args, "title") ?? "Darkroom";
+                    Title = (Str(args, "title") ?? "Darkroom") + " " + AppVersion;   // the editor's title ends in the name
                     return true;
 
                 case "setHotkeys":
